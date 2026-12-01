@@ -29,7 +29,7 @@ describe("insertion", () => {
   });
 
   it("en PowerShell el apóstrofo se duplica dentro de comillas simples", () => {
-    expect(ins("cd b", { insert: "Bruno's\\", dir: true }, "ps")).toBe(DEL + "'Bruno''s\\\\'");
+    expect(ins("cd b", { insert: "Ana's\\", dir: true }, "ps")).toBe(DEL + "'Ana''s\\\\'");
   });
 
   it("si ya se abrieron comillas, se respetan y se reemplaza todo lo escrito", () => {

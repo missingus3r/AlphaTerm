@@ -463,7 +463,7 @@ u UU N... 100644 100644 100644 100644 f1 f2 f3 conflicto.rs\0\
 
     #[test]
     fn log_con_grafo() {
-        let raw = "* \u{1f}aaa\u{1f}a1\u{1f}Bruno\u{1f}hace 2 horas\u{1f}F2: algo\u{1f}HEAD -> main\n|\\  \n| * \u{1f}bbb\u{1f}b1\u{1f}Ana\u{1f}ayer\u{1f}fix\u{1f}";
+        let raw = "* \u{1f}aaa\u{1f}a1\u{1f}Leo\u{1f}hace 2 horas\u{1f}F2: algo\u{1f}HEAD -> main\n|\\  \n| * \u{1f}bbb\u{1f}b1\u{1f}Ana\u{1f}ayer\u{1f}fix\u{1f}";
         let l = parse_log(raw);
         assert_eq!(l.len(), 3);
         assert_eq!(l[0].graph, "* ");

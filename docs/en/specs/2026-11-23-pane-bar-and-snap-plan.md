@@ -21,7 +21,7 @@
 - Don't change or remove existing shortcuts. Nothing with Ctrl+Alt.
 - Interface texts in Rioplatense Spanish, with this plan's exact texts.
 - Solid: in menus, apply the action before closing it (the `act` pattern from `TabBar.tsx`); in effects that read and write, `untrack`/`on`.
-- Don't close Bruno's AlphaTerm. Interface tests go in a separate instance (see Task 6). Rust is outside the PATH: prepend `~/.cargo/bin`.
+- Don't close BS's AlphaTerm. Interface tests go in a separate instance (see Task 6). Rust is outside the PATH: prepend `~/.cargo/bin`.
 - The `.bat` files, with CRLF.
 
 ## Review Focus
@@ -139,7 +139,7 @@
 - [ ] **Step 4: verify** `npx tsc --noEmit` and `npx vitest run` → OK.
 - [ ] **Step 5: commit** "Panes: wider divider, snaps at ⅓ ½ ⅔ and double-click equalizes".
 
-### Task 6: real test, documentation and build for Bruno
+### Task 6: real test, documentation and build for BS
 
 **Files:**
 - Modify: `docs/es/Process_Report.md`, `CLAUDE.md`, `docs/es/Code_Guide.txt`
@@ -158,5 +158,5 @@
 - [ ] **Step 3: document.** Report: an entry "23/11/2026 — Panes: bar, moving and dividers", with what was done and what was verified (what is unverified, marked). `CLAUDE.md`: in Gotchas, the 22 px bar and `.pane-body`, and that dragging uses `resizing` to hide the browser. Code guide: `PaneBar.tsx` and `paneDrag.ts`.
 - [ ] **Step 4: final verification** `npx vitest run` and `npx tsc --noEmit` → all PASS.
 - [ ] **Step 5: commit** "Report: panes with bar, moving and dividers".
-- [ ] **Step 6: the .bat** "AlphaTerm prueba (paneles).bat" on the desktop, with CRLF, that opens `src-tauri\target\prueba\release\alphaterm.exe` with the test data (like the suggestions one). Tell Bruno so he can try it.
-- [ ] **Step 7: if Bruno approves it**, merge into `main` and `build-release.bat --minor` (0.6.0). If not, adjust on the branch. Clean up the test stuff only with his permission.
+- [ ] **Step 6: the .bat** "AlphaTerm prueba (paneles).bat" on the desktop, with CRLF, that opens `src-tauri\target\prueba\release\alphaterm.exe` with the test data (like the suggestions one). Tell BS so he can try it.
+- [ ] **Step 7: if BS approves it**, merge into `main` and `build-release.bat --minor` (0.6.0). If not, adjust on the branch. Clean up the test stuff only with his permission.

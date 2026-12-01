@@ -99,7 +99,7 @@ the code guide is in `docs\en\Code_Guide.txt` (and its PDF); the log of each pha
   open one's session or settings).
 - `alphaterm-mcp.mjs` reads `%APPDATA%\AlphaTerm\control.json` even if `ALPHATERM_DATA_DIR` is set: to
   talk to a test AlphaTerm, pass it `ALPHATERM_CONTROL_URL` and `ALPHATERM_CONTROL_TOKEN` from the
-  `control.json` in its data folder (otherwise you talk to Bruno's).
+  `control.json` in its data folder (otherwise you talk to BS's).
 - Agent launch options: catalog in `src/panels/agentLaunch.ts` (surveyed from the `--help` output;
   review it whenever an agent is updated). Live model lists: `agent_models` in `agents.rs`.
 - computer use: the desktop sometimes ends up in front and blocks clicks; use CDP for the interface.
@@ -215,6 +215,6 @@ the code guide is in `docs\en\Code_Guide.txt` (and its PDF); the log of each pha
 
 ## Way of working
 - Each phase closes verified and logged in the Report; anything unverified is marked as such.
-- Bruno prefers answers in Spanish, direct, in paragraphs and with honest pushback.
+- BS prefers answers in Spanish, direct, in paragraphs and with honest pushback.
 - Code comments and file names in English (the repo is public). Interface texts are written in
   Spanish: they are the `t()` key (see "Languages").

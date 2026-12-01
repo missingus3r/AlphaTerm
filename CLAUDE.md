@@ -97,7 +97,7 @@ la guía de código en `docs\es\Code_Guide.txt` (y su PDF); el registro de cada 
   sesión ni la configuración de la abierta).
 - `alphaterm-mcp.mjs` lee `%APPDATA%\AlphaTerm\control.json` aunque haya `ALPHATERM_DATA_DIR`: para
   hablarle a una AlphaTerm de prueba, pasarle `ALPHATERM_CONTROL_URL` y `ALPHATERM_CONTROL_TOKEN` del
-  `control.json` de su carpeta de datos (si no, se le habla a la de Bruno).
+  `control.json` de su carpeta de datos (si no, se le habla a la de BS).
 - Opciones de arranque de agentes: catálogo en `src/panels/agentLaunch.ts` (relevado de los `--help`;
   revisarlo cuando se actualice un agente). Listas de modelos en vivo: `agent_models` en `agents.rs`.
 - computer use: el escritorio a veces queda al frente y bloquea clics; usar CDP para la interfaz.
@@ -210,6 +210,6 @@ la guía de código en `docs\es\Code_Guide.txt` (y su PDF); el registro de cada 
 
 ## Forma de trabajo
 - Cada fase cierra verificada y registrada en el Informe; lo no verificado se marca como tal.
-- Bruno prefiere respuestas en español, directas, en párrafos y con pushback honesto.
+- BS prefiere respuestas en español, directas, en párrafos y con pushback honesto.
 - Comentarios del código y nombres de archivos en inglés (el repo es público). Los textos de la interfaz
   se escriben en español: son la clave de `t()` (ver «Idiomas»).

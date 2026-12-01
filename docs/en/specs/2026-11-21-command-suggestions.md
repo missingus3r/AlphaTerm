@@ -6,7 +6,7 @@ Date: 21/11/2026. Status: draft for approval.
 
 ## Why
 
-Bruno wants AlphaTerm to suggest what to type while he types in cmd or PowerShell: with `cd`,
+BS wants AlphaTerm to suggest what to type while he types in cmd or PowerShell: with `cd`,
 the folders of where he is standing; with `ping`, the typical IPs and hosts; and the same for the other
 commands. What he explicitly asked for: "a predictive command system in the shell, keeping
 the history if I press up, and a menu of possible folders from where I'm standing
@@ -85,7 +85,7 @@ explained options).
   process (~60–80 MB, with the RAM goal already unmet). It stays only as plan B if the
   hidden shortcut doesn't work through ConPTY.
 
-**Chosen by Bruno: 1 + 2.** Number 1 is the base in both shells; in PowerShell, the session's own
+**Chosen by BS: 1 + 2.** Number 1 is the base in both shells; in PowerShell, the session's own
 completions are added.
 
 ## How it works
@@ -239,7 +239,7 @@ With the menu open there is always a highlighted row (the first one, in a soft t
   word, as long as there are matches. The thresholds stay in adjustable constants.
 - Intercepting the keys goes in `attachCustomKeyEventHandler`. It is added before the shortcut check
   only when the menu is open, and never with Ctrl+Alt (AltGr).
-- **Ctrl+Space in PowerShell** is today PSReadLine's `MenuComplete` (Windows edit mode, Bruno's).
+- **Ctrl+Space in PowerShell** is today PSReadLine's `MenuComplete` (Windows edit mode, BS's).
   Our own decision: with suggestions on, AlphaTerm takes it, because its menu
   shows the same PowerShell completions and the others besides. With suggestions
   off, Ctrl+Space reaches PSReadLine again as always. In cmd it does nothing today.
@@ -271,14 +271,14 @@ In `schema.ts` + `SettingsView.tsx`, terminal section:
 1. **The hidden shortcut through ConPTY**: that the F12 sequence AlphaTerm writes reaches
    PSReadLine 2.0 as `F12,e`, that the handler runs and that the response OSC reaches
    xterm without dirtying the screen. If it doesn't work, plan B (a separate hidden PowerShell) is used or
-   2 is left out, and Bruno is told before going on.
+   2 is left out, and BS is told before going on.
 2. **Reading the line**: that the 133;B position plus the cursor give the right line in both shells,
    with PSReadLine's redraws and with wrapped lines.
 3. **Inserting with backspaces**: that it works in cmd and in PSReadLine without leaving junk on the screen.
 
 These three go first in the plan, before building the rest.
 
-## Review decisions (made, not Bruno's)
+## Review decisions (made, not BS's)
 
 - The new cmd `running: true` also feeds the tab's state, the agents' and the
   Servers panel: that is the intent (today cmd never says that something is running).
@@ -303,7 +303,7 @@ These three go first in the plan, before building the rest.
   machine, catalog generators), `cargo test` (listing folders, gateway, cache) and
   `npx tsc --noEmit`.
 - Real test in a test AlphaTerm (`CARGO_TARGET_DIR=target\prueba`, its own `ALPHATERM_DATA_DIR` and
-  `WEBVIEW2_USER_DATA_FOLDER`, CDP), **without closing Bruno's AlphaTerm**: `cd` with
+  `WEBVIEW2_USER_DATA_FOLDER`, CDP), **without closing BS's AlphaTerm**: `cd` with
   folders in cmd and PowerShell, `ping`, history with ↑ intact, PowerShell cmdlets, no
   menu inside Claude Code, and cmd now saving history.
 - Record in `docs/en/Process_Report.md`, marking what is unverified.

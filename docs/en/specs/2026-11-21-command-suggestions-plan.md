@@ -29,7 +29,7 @@ new commands in `src-tauri/src/suggest.rs` and a PSReadLine handler in `alphater
 - Thresholds: ask PowerShell after 150 ms without keys; downgrade the tab to "Ctrl+Space only" if a
   response takes > 300 ms; first word with ≥ 2 letters (≥ 3 to ask PowerShell);
   path arguments with ≥ 1 letter; 8 visible rows; 500 entries per folder; folder cache 3 s.
-- Don't close Bruno's AlphaTerm. Interface tests with `CARGO_TARGET_DIR=target\prueba` and its own
+- Don't close BS's AlphaTerm. Interface tests with `CARGO_TARGET_DIR=target\prueba` and its own
   `ALPHATERM_DATA_DIR`/`WEBVIEW2_USER_DATA_FOLDER`.
 
 ## Review focus (what can bite the most)
@@ -58,7 +58,7 @@ new commands in `src-tauri/src/suggest.rs` and a PSReadLine handler in `alphater
 - [ ] Handler with `Set-PSReadLineKeyHandler -Chord 'F12,e'` (only if PSReadLine exists and there is a nonce),
   `GetBufferState` + `TabExpansion2`, `ConvertTo-Json -Compress -Depth 4`, `[Console]::Write` of the OSC.
   `ready` is emitted at every prompt (inside `prompt`) if the handler was registered.
-- [ ] Run it: it passes. **If it doesn't pass through ConPTY, stop and tell Bruno (plan B or no approach 2).**
+- [ ] Run it: it passes. **If it doesn't pass through ConPTY, stop and tell BS (plan B or no approach 2).**
 - [ ] Commit.
 
 ### Task 2: PowerShell messages in the frontend
@@ -168,13 +168,13 @@ with `SuggestCtl = { onPromptEnd(): void; onCommandStart(): void; onParsed(): vo
 - [ ] Test: normalize of an old settings without `suggest` → default values; invalid values → default.
 - [ ] Implement, rows in "Terminal and interface", make it pass. Commit.
 
-### Task 9: real test, report and build for Bruno
+### Task 9: real test, report and build for BS
 
 - [ ] `cargo test`, `npx vitest run`, `npx tsc --noEmit`.
 - [ ] Build `npx tauri build --no-bundle` with `CARGO_TARGET_DIR=target\prueba`; open it with its own data and
   CDP; test in cmd and PowerShell: `cd ` with folders, `ping `, ↑ intact, `Get-Ch` with cmdlets, no
   menu inside a program, cmd history saved. Screenshots.
-- [ ] A shortcut so Bruno can try that build with a copy of his settings and history.
+- [ ] A shortcut so BS can try that build with a copy of his settings and history.
 - [ ] Entry in `docs/en/Process_Report.md` (what is unverified, marked). Commit.
-- [ ] If Bruno approves: merge into `main` and `build-release.bat --minor` (0.5.0). If not: go back to `main`
+- [ ] If BS approves: merge into `main` and `build-release.bat --minor` (0.5.0). If not: go back to `main`
   and delete the branch (with his permission).

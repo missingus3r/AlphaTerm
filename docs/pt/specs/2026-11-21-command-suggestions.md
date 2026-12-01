@@ -6,7 +6,7 @@ Data: 21/11/2026. Estado: rascunho para aprovar.
 
 ## Para quê
 
-O Bruno quer que o AlphaTerm lhe sugira o que digitar enquanto ele escreve no cmd ou no PowerShell: com `cd`,
+O BS quer que o AlphaTerm lhe sugira o que digitar enquanto ele escreve no cmd ou no PowerShell: com `cd`,
 as pastas de onde ele está; com `ping`, os IPs e hosts típicos; e o mesmo para os demais
 comandos. O que ele pediu explicitamente: "um sistema preditivo de comandos na shell, mantendo
 o histórico se eu apertar para cima, e que me apareça um menu de possíveis pastas a partir de onde
@@ -85,7 +85,7 @@ opções explicadas).
   processo (~60–80 MB, com a meta de RAM já descumprida). Fica só como plano B se o atalho
   escondido não funcionar através da ConPTY.
 
-**Escolhido pelo Bruno: 1 + 2.** A 1 é a base nas duas shells; no PowerShell somam-se os
+**Escolhido pelo BS: 1 + 2.** A 1 é a base nas duas shells; no PowerShell somam-se os
 completamentos da própria sessão.
 
 ## Como funciona
@@ -240,7 +240,7 @@ Com o menu aberto sempre há uma linha destacada (a primeira, em tom suave):
 - Interceptar as teclas vai em `attachCustomKeyEventHandler`. É adicionado antes da verificação de atalhos
   só quando o menu está aberto, e nunca com Ctrl+Alt (AltGr).
 - **Ctrl+Espaço no PowerShell** hoje é `MenuComplete` do PSReadLine (modo de edição Windows, o do
-  Bruno). Decisão própria: com as sugestões ativadas, o AlphaTerm fica com ele, porque seu menu
+  BS). Decisão própria: com as sugestões ativadas, o AlphaTerm fica com ele, porque seu menu
   mostra os mesmos completamentos do PowerShell e também os demais. Com as sugestões
   desativadas, o Ctrl+Espaço volta a chegar ao PSReadLine como sempre. No cmd hoje não faz nada.
 - O menu só abre depois de caracteres digitados, não depois de trazer uma linha com ↑/↓ nem de
@@ -271,14 +271,14 @@ Em `schema.ts` + `SettingsView.tsx`, seção de terminal:
 1. **O atalho escondido através da ConPTY**: que a sequência de F12 que o AlphaTerm escreve chegue
    ao PSReadLine 2.0 como `F12,e`, que o handler rode e que a OSC de resposta chegue ao
    xterm sem sujar a tela. Se não funcionar, usa-se o plano B (PowerShell escondido à parte) ou
-   deixa-se a 2 de fora, e o Bruno é avisado antes de seguir.
+   deixa-se a 2 de fora, e o BS é avisado antes de seguir.
 2. **Ler a linha**: que a posição do 133;B mais o cursor deem a linha certa nas duas shells,
    com os redesenhos do PSReadLine e com linhas quebradas.
 3. **Inserir com backspaces**: que funcione no cmd e no PSReadLine sem deixar lixo na tela.
 
 Esses três vão primeiro no plano, antes de construir o resto.
 
-## Decisões da revisão (tomadas, não do Bruno)
+## Decisões da revisão (tomadas, não do BS)
 
 - O novo `running: true` do cmd também alimenta o estado da aba, o dos agentes e o
   painel de servidores: é o desejado (hoje o cmd nunca diz que algo está rodando).
@@ -303,7 +303,7 @@ Esses três vão primeiro no plano, antes de construir o resto.
   teclas, geradores do catálogo), `cargo test` (listar pastas, gateway, cache) e
   `npx tsc --noEmit`.
 - Teste real em um AlphaTerm de teste (`CARGO_TARGET_DIR=target\prueba`, `ALPHATERM_DATA_DIR` e
-  `WEBVIEW2_USER_DATA_FOLDER` próprios, CDP), **sem fechar o AlphaTerm do Bruno**: `cd` com
+  `WEBVIEW2_USER_DATA_FOLDER` próprios, CDP), **sem fechar o AlphaTerm do BS**: `cd` com
   pastas no cmd e no PowerShell, `ping`, histórico com ↑ intacto, cmdlets do PowerShell, nada de
   menu dentro do Claude Code, e que o cmd agora guarde histórico.
 - Registro em `docs/pt/Process_Report.md`, marcando o que não foi verificado.

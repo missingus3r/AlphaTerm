@@ -66,8 +66,8 @@ describe("parseLine", () => {
   });
 
   it("en cmd el apóstrofo no es comilla", () => {
-    const p = parseLine("type Bruno's notas", "cmd");
-    expect(p.words.map((w) => w.value)).toEqual(["type", "Bruno's", "notas"]);
+    const p = parseLine("type Ana's notas", "cmd");
+    expect(p.words.map((w) => w.value)).toEqual(["type", "Ana's", "notas"]);
     expect(p.current.quote).toBeNull();
   });
 

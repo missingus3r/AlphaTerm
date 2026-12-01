@@ -6,7 +6,7 @@ Salvo em: 17/11/2026 — pendente de implementação (início previsto: 18/11/20
 CONTEXTO
 ====================================================================
 
-O Bruno quer uma terminal própria, parecida com o Warp mas mais leve e rápida, com funções para trabalhar com agentes de IA:
+O BS quer uma terminal própria, parecida com o Warp mas mais leve e rápida, com funções para trabalhar com agentes de IA:
  - várias abas/janelas com barra horizontal ou vertical
  - nomes de aba que resumem o que se faz nela e que rolam (marquee) se forem longos
  - um painel de agentes que abre uma aba e inicia o agente com um clique
@@ -280,7 +280,7 @@ Mudança de nome: o app passa a se chamar AlphaTerm (binário alphaterm.exe, ide
 uy.alphaterm.app, dados em %APPDATA%\AlphaTerm; na primeira vez a pasta do NovaTerm é copiada).
 Este txt conserva seu nome original como registro do plano.
 
-Funções adicionadas a pedido do Bruno (além de F3 a F9):
+Funções adicionadas a pedido do BS (além de F3 a F9):
  - Histórico de todos os comandos (todas as abas e janelas), pesquisável, reutilizável.
  - Widget com a localização atual (trechos clicáveis, branch do git).
  - O uso do agente aberto fica sempre visível e destacado no rodapé, com detalhe.

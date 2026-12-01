@@ -93,7 +93,7 @@ respects the system certificates as the plan asked for the work network.
   Lesson: run agy as a direct process or from PowerShell/cmd.
 
 ### Gate
-Approved by Bruno on 17/11/2026 ("Yes, start F1").
+Approved by BS on 17/11/2026 ("Yes, start F1").
 
 ### Stats
 - Duration of F0 at home: one short session (environment verification + documents).
@@ -155,7 +155,7 @@ Approved by Bruno on 17/11/2026 ("Yes, start F1").
     With both tests there are about 240 batches/s, as if ConPTY delivered in frames.
 
 ### Microsoft's ConPTY (sideload) and comparison with Windows Terminal
-- With Bruno's permission, `Microsoft.Windows.Console.ConPTY` 1.25.261109001 was downloaded from NuGet (1.76 MB,
+- With BS's permission, `Microsoft.Windows.Console.ConPTY` 1.25.261109001 was downloaded from NuGet (1.76 MB,
   MIT). Authenticode signatures of `conpty.dll` and `OpenConsole.exe`: valid, Microsoft Corporation.
   They stay in `src-tauri\conpty\`; `build.rs` copies them next to the exe (and to `deps\` for the tests) and
   the installer includes them. portable-pty uses them just by being next to the executable
@@ -386,7 +386,7 @@ Approved by Bruno on 17/11/2026 ("Yes, start F1").
 
 ## F4 to F9 and extras (18/11/2026)
 
-Bruno asked to keep going straight through to the end and to test everything at the finish; along the way he added features
+BS asked to keep going straight through to the end and to test everything at the finish; along the way he added features
 (see the plan's addendum) and the rename to **AlphaTerm**. Each phase ended up in its own commit.
 
 ### F4 — Agents
@@ -408,7 +408,7 @@ Bruno asked to keep going straight through to the end and to test everything at 
   Claude Control Panel). Without a statusline, a token estimate. Each figure states its source and age.
 - Finding: Claude Code's statusline points to `Desktop\claude-control-panel\statusline.js`, which no
   longer exists; settings warns about it and offers to install AlphaTerm's (with a copy of the file).
-  It wasn't touched: it changes Claude Code's configuration and is Bruno's decision.
+  It wasn't touched: it changes Claude Code's configuration and is BS's decision.
 
 ### F6 — Servers and ports
 - Listening ports through GetExtendedTcpTable (IPv4 and IPv6), with process, command, folder and uptime;
@@ -495,7 +495,7 @@ Going lower than that would need another interface engine: it wasn't done.
 - A summary with a real model (Ollama has no models; pulling one is a download).
 - The native folder pickers (they can't be driven with computer use).
 - The session doesn't save the windows' size or position.
-- Packaging (a loose exe or an NSIS installer): Bruno's decision.
+- Packaging (a loose exe or an NSIS installer): BS's decision.
 - ~~The project folder is still `Desktop\NovaTerm`~~: renamed to `Desktop\AlphaTerm` on
   18/11/2026 (with the Claude Code session outside the folder and the app closed).
 
@@ -509,7 +509,7 @@ Going lower than that would need another interface engine: it wasn't done.
 
 ## After the delivery (18/11/2026)
 
-- **Claude Code without colors inside AlphaTerm** (Bruno saw it): AlphaTerm had been opened from
+- **Claude Code without colors inside AlphaTerm** (BS saw it): AlphaTerm had been opened from
   this Claude Code session and the shells inherited its environment: `NO_COLOR=1` (turns colors off) and
   ~30 `CLAUDE_CODE_*` variables, including tokens and the child-session marker (hence the warning
   "Transcript saving is off"). Now the shells are created without those variables, unless they are in the
@@ -523,7 +523,7 @@ Going lower than that would need another interface engine: it wasn't done.
 
 ## Live usage, file changes and adjustments (20/11/2026)
 
-Bruno's requests, in order:
+BS's requests, in order:
 
 1. **A cmd window that appeared and went away every few minutes.** Cause: `agy -p /quota` (the footer's
    quota query, every 10 min) launched agy's updater ("Spawned background update
@@ -588,7 +588,7 @@ needs common controls v6); the manifest is now embedded by the linker for all bi
   version shows "v0.2.0+" in the footer.
 
 ### Pending / not verified
-- Pasting an image with a real screenshot (Bruno's clipboard wasn't touched; the PNG saving
+- Pasting an image with a real screenshot (BS's clipboard wasn't touched; the PNG saving
   has a test).
 - The hook with a real Claude Code session editing (tested with the real script and the same input).
 
@@ -654,7 +654,7 @@ needs common controls v6); the manifest is now embedded by the linker for all bi
 
 Request: a browser view inside AlphaTerm where the agent sees the app it brought up,
 interacts, takes screenshots, and where the user marks elements (like the first version of Claude
-Design) to ask for changes in real time. Bruno's decisions: the request goes to the agent already
+Design) to ask for changes in real time. BS's decisions: the request goes to the agent already
 working on the project, in its tab, as if typed (option 1); the browser is a child WebView2
 inside the window (option A, as opposed to a docked window or Chrome streamed as video); it is
 a new kind of pane; Claude Code with an exact "done" notice, the rest by silence.
@@ -711,7 +711,7 @@ changes the button's color in the HTML):
 
 ## Command suggestions (21/11/2026, branch `predicciones`)
 
-Bruno's request: "a predictive command system in the shell, keeping the history if I press
+BS's request: "a predictive command system in the shell, keeping the history if I press
 up and a menu of possible folders from where I'm standing to show up if I type cd"
 (and with `ping`, the most common IPs; "so with all the commands"). Design and plan in
 `docs/en/specs/2026-11-21-command-suggestions*.md`. Chosen approach: our own menu with our own sources
@@ -768,7 +768,7 @@ up and a menu of possible folders from where I'm standing to show up if I type c
 ### Pending / not verified
 - PowerShell 7 (not installed at home) and PSReadLine with its own predictions (2.2+), which may
   draw gray text after the cursor: the menu doesn't appear if there is something typed after the cursor.
-- Trying it in Bruno's daily use (branch `predicciones`, shortcut "AlphaTerm prueba
+- Trying it in BS's daily use (branch `predicciones`, shortcut "AlphaTerm prueba
   (predicciones).bat" on the desktop, with separate data).
 - Long wrapped lines and multi-line commands: covered by tests, not tried by hand.
 - Review minor ones not done: folders with more than 500 entries (they are cut before filtering),
@@ -782,9 +782,9 @@ up and a menu of possible folders from where I'm standing to show up if I type c
 
 ## Panes: bar, moving and dividers (23/11/2026, branch `paneles`)
 
-Bruno's request: "put split view of multiple windows", and then "add the split and close
+BS's request: "put split view of multiple windows", and then "add the split and close
 buttons, also being able to move them as if it were snap, that is, change the order or the size". Design and
-plan in `docs/en/specs/2026-11-23-pane-bar-and-snap-*.md`. Approach chosen by Bruno: a
+plan in `docs/en/specs/2026-11-23-pane-bar-and-snap-*.md`. Approach chosen by BS: a
 fixed bar on top of each pane (instead of floating buttons).
 
 ### What was done
@@ -819,13 +819,13 @@ fixed bar on top of each pane (instead of floating buttons).
   asks. So as not to show questions after acting, the permission wasn't added.
 
 ### Pending / not verified
-- Fixed at Bruno's request: the 13 old `confirm()` calls (stopping a server, even if AlphaTerm didn't
+- Fixed at BS's request: the 13 old `confirm()` calls (stopping a server, even if AlphaTerm didn't
   launch it; deleting a Docker container; resetting settings to factory; changing Claude Code's
   statusline; deleting themes, recipes, Docker presets and catalog agents;
   switching branches with changes; creating a repo; clearing changes; discarding an edit; closing a tab
   folder) moved to `askConfirm`, with a button that says what it does ("Stop", "Delete",
   "Reset to factory"…). `scripts/no-confirm.test.mjs` fails if a stray one shows up again.
-- Trying it in Bruno's daily use (shortcut "AlphaTerm prueba (paneles).bat").
+- Trying it in BS's daily use (shortcut "AlphaTerm prueba (paneles).bat").
 - With a real agent working (Claude Code) while its pane is moved: tested with `ping`, not with
   an agent.
 
@@ -835,7 +835,7 @@ fixed bar on top of each pane (instead of floating buttons).
 
 ## Languages: Spanish, English and Portuguese (24/11/2026, branch `i18n`, version 0.7.0)
 
-Bruno's request: AlphaTerm should be fully usable in Spanish, English or Portuguese, with the
+BS's request: AlphaTerm should be fully usable in Spanish, English or Portuguese, with the
 documentation, What's new and the API descriptions also in all three, so the repo can be published as
 open source.
 
@@ -942,7 +942,7 @@ works before publishing it. Done on Ubuntu 26.04 (GNOME), with Rust 1.100 and No
 
 ## Reordering tabs by dragging (26/11/2026)
 
-Bruno's request: "I also want to be able to change the order of the tabs, horizontal or
+BS's request: "I also want to be able to change the order of the tabs, horizontal or
 vertical, by dragging them". The bar already had a drag with HTML5 drag and drop, but it didn't
 work: on Windows the Tauri window keeps the drag to drop files (`dragDropEnabled`) and those
 events don't reach the page.
@@ -982,7 +982,7 @@ events don't reach the page.
 
 ## The terminal's last row is no longer cut off (26/11/2026)
 
-Bruno's report: with AlphaTerm maximized on the vertical monitor, the terminal's last line
+BS's report: with AlphaTerm maximized on the vertical monitor, the terminal's last line
 (Claude Code's "auto mode on") was cut in half; on the horizontal one it looked fine.
 
 ### What was done

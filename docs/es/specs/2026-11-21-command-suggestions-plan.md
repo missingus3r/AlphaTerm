@@ -27,7 +27,7 @@ de menú, comandos nuevos en `src-tauri/src/suggest.rs` y un handler de PSReadLi
 - Umbrales: pedir a PowerShell tras 150 ms sin teclas; degradar la pestaña a "solo Ctrl+Espacio" si una
   respuesta tarda > 300 ms; primera palabra con ≥ 2 letras (≥ 3 para pedirle a PowerShell);
   argumentos de ruta con ≥ 1 letra; 8 filas visibles; 500 entradas por carpeta; caché de carpeta 3 s.
-- No cerrar la AlphaTerm de Bruno. Pruebas de interfaz con `CARGO_TARGET_DIR=target\prueba` y
+- No cerrar la AlphaTerm de BS. Pruebas de interfaz con `CARGO_TARGET_DIR=target\prueba` y
   `ALPHATERM_DATA_DIR`/`WEBVIEW2_USER_DATA_FOLDER` propios.
 
 ## Foco de revisión (lo que más puede morder)
@@ -56,7 +56,7 @@ de menú, comandos nuevos en `src-tauri/src/suggest.rs` y un handler de PSReadLi
 - [ ] Handler con `Set-PSReadLineKeyHandler -Chord 'F12,e'` (solo si existe PSReadLine y hay nonce),
   `GetBufferState` + `TabExpansion2`, `ConvertTo-Json -Compress -Depth 4`, `[Console]::Write` de la OSC.
   `ready` se emite en cada prompt (dentro de `prompt`) si el handler quedó registrado.
-- [ ] Correrlo: pasa. **Si no pasa por ConPTY, frenar y avisarle a Bruno (plan B o sin enfoque 2).**
+- [ ] Correrlo: pasa. **Si no pasa por ConPTY, frenar y avisarle a BS (plan B o sin enfoque 2).**
 - [ ] Commit.
 
 ### Task 2: mensajes de PowerShell en el frontend
@@ -166,13 +166,13 @@ con `SuggestCtl = { onPromptEnd(): void; onCommandStart(): void; onParsed(): voi
 - [ ] Test: normalize de un settings viejo sin `suggest` → valores por defecto; valores inválidos → por defecto.
 - [ ] Implementar, filas en "Terminal e interfaz", pasar. Commit.
 
-### Task 9: prueba real, informe y build para Bruno
+### Task 9: prueba real, informe y build para BS
 
 - [ ] `cargo test`, `npx vitest run`, `npx tsc --noEmit`.
 - [ ] Build `npx tauri build --no-bundle` con `CARGO_TARGET_DIR=target\prueba`; abrirlo con datos propios y
   CDP; probar en cmd y PowerShell: `cd ` con carpetas, `ping `, ↑ intacto, `Get-Ch` con cmdlets, nada de
   menú dentro de un programa, historial de cmd guardado. Capturas.
-- [ ] Acceso directo para que Bruno pruebe esa build con una copia de su configuración e historial.
+- [ ] Acceso directo para que BS pruebe esa build con una copia de su configuración e historial.
 - [ ] Entrada en `docs/es/Process_Report.md` (lo no verificado, marcado). Commit.
-- [ ] Si Bruno lo aprueba: merge a `main` y `build-release.bat --minor` (0.5.0). Si no: volver a `main`
+- [ ] Si BS lo aprueba: merge a `main` y `build-release.bat --minor` (0.5.0). Si no: volver a `main`
   y borrar la rama (con su permiso).

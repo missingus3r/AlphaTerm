@@ -21,7 +21,7 @@
 - Não mudar nem remover atalhos existentes. Nada com Ctrl+Alt.
 - Textos da interface em espanhol rioplatense, com os textos exatos deste plano.
 - Solid: em menus, aplicar a ação antes de fechá-lo (padrão `act` de `TabBar.tsx`); em efeitos que leem e escrevem, `untrack`/`on`.
-- Não fechar o AlphaTerm do Bruno. Os testes de interface vão em uma instância à parte (veja Task 6). O Rust está fora do PATH: anteponha `~/.cargo/bin`.
+- Não fechar o AlphaTerm do BS. Os testes de interface vão em uma instância à parte (veja Task 6). O Rust está fora do PATH: anteponha `~/.cargo/bin`.
 - Os `.bat`, com CRLF.
 
 ## Review Focus
@@ -139,7 +139,7 @@
 - [ ] **Step 4: verificar** `npx tsc --noEmit` e `npx vitest run` → OK.
 - [ ] **Step 5: commit** "Paneles: divisor más ancho, se frena en ⅓ ½ ⅔ y doble clic iguala".
 
-### Task 6: teste real, documentação e build para o Bruno
+### Task 6: teste real, documentação e build para o BS
 
 **Files:**
 - Modify: `docs/es/Process_Report.md`, `CLAUDE.md`, `docs/es/Code_Guide.txt`
@@ -158,5 +158,5 @@
 - [ ] **Step 3: documentar.** Relatório: entrada "23/11/2026 — Paneles: barrita, mover y divisores", com o que foi feito e verificado (o não verificado, marcado). `CLAUDE.md`: em Gotchas, a barrinha de 22 px e `.pane-body`, e que o arraste usa `resizing` para esconder o navegador. Guia de código: `PaneBar.tsx` e `paneDrag.ts`.
 - [ ] **Step 4: verificação final** `npx vitest run` e `npx tsc --noEmit` → tudo PASS.
 - [ ] **Step 5: commit** "Informe: paneles con barrita, mover y divisores".
-- [ ] **Step 6: o .bat** "AlphaTerm prueba (paneles).bat" na área de trabalho, com CRLF, que abre `src-tauri\target\prueba\release\alphaterm.exe` com os dados de teste (como o de sugestões). Avisar o Bruno para que ele teste.
-- [ ] **Step 7: se o Bruno aprovar**, merge em `main` e `build-release.bat --minor` (0.6.0). Se não, ajusta-se no branch. Limpar o que é de teste só com a permissão dele.
+- [ ] **Step 6: o .bat** "AlphaTerm prueba (paneles).bat" na área de trabalho, com CRLF, que abre `src-tauri\target\prueba\release\alphaterm.exe` com os dados de teste (como o de sugestões). Avisar o BS para que ele teste.
+- [ ] **Step 7: se o BS aprovar**, merge em `main` e `build-release.bat --minor` (0.6.0). Se não, ajusta-se no branch. Limpar o que é de teste só com a permissão dele.

@@ -5,7 +5,7 @@
 Data: 23/11/2026. Estado: para aprovar.
 
 ## Por quê
-O Bruno trabalha com várias terminais e agentes ao mesmo tempo em uma mesma aba. Hoje dividir e fechar
+O BS trabalha com várias terminais e agentes ao mesmo tempo em uma mesma aba. Hoje dividir e fechar
 painéis só é possível com atalhos (Alt+Shift+=, Alt+Shift+-, Alt+Shift+D, Ctrl+Shift+W), não há como
 mudar a ordem dos painéis e a linha para mudar o tamanho quase não se vê. Ele quer fazer isso
 com o mouse: botões de dividir e fechar, e mover os painéis "como snap" (mudar a ordem ou o
@@ -23,7 +23,7 @@ tamanho).
   deixar os dois lados iguais.
 
 ## Fora do escopo (por enquanto)
-- Layouts prontos no estilo Windows 11 (2 colunas, 2×2, etc.): ficou como extra possível. O Bruno não
+- Layouts prontos no estilo Windows 11 (2 colunas, 2×2, etc.): ficou como extra possível. O BS não
   pediu na resposta; é adicionado depois se ele quiser.
 - Mover painéis para outra aba ou para outra janela, ou soltar uma aba dentro de outra.
 - Mudanças na API de controle ou no MCP (continuam com `split` como hoje).
@@ -38,7 +38,7 @@ tamanho).
 - Quebrar os atalhos de teclado que já existem.
 
 ## Abordagens consideradas
-- **A) Barrinha fixa em cima de cada painel** (escolhida pelo Bruno). Vê-se sempre o que é cada painel e
+- **A) Barrinha fixa em cima de cada painel** (escolhida pelo BS). Vê-se sempre o que é cada painel e
   onde agarrá-lo; tira uma linha de altura de cada terminal.
 - B) Botões flutuantes no canto ao passar o mouse. Não ocupam espaço, mas cobrem texto da
   terminal e são mais difíceis de descobrir.
@@ -68,5 +68,5 @@ tamanho).
 - Detalhes visuais (ícones, cores, o desenho da zona de soltar) seguindo o estilo atual de
   `styles.css`.
 - Testar em um AlphaTerm à parte (`CARGO_TARGET_DIR=target\prueba` + `ALPHATERM_DATA_DIR` e
-  `WEBVIEW2_USER_DATA_FOLDER` próprios) por CDP, sem fechar o do Bruno. Testes: vitest, tsc, e que
+  `WEBVIEW2_USER_DATA_FOLDER` próprios) por CDP, sem fechar o do BS. Testes: vitest, tsc, e que
   mover um painel com um comando rodando não o interrompa.

@@ -6,7 +6,7 @@ Saved: 17/11/2026 — pending implementation (planned start: 18/11/2026, phase F
 CONTEXT
 ====================================================================
 
-Bruno wants a terminal of his own, similar to Warp but lighter and faster, with features for working with AI agents:
+BS wants a terminal of his own, similar to Warp but lighter and faster, with features for working with AI agents:
  - multiple tabs/windows with a horizontal or vertical bar
  - tab names that summarize what is being done in them and scroll (marquee) when they are long
  - an Agents panel that opens a tab and launches the agent with one click
@@ -279,7 +279,7 @@ Name change: the app is now called AlphaTerm (binary alphaterm.exe, identifier
 uy.alphaterm.app, data in %APPDATA%\AlphaTerm; the first time, the NovaTerm folder is copied).
 This txt keeps its original name as a record of the plan.
 
-Features added at Bruno's request (besides F3 to F9):
+Features added at BS's request (besides F3 to F9):
  - History of all commands (all tabs and windows), searchable, reusable.
  - A widget with the current location (clickable segments, git branch).
  - The usage of the open agent always stays visible and highlighted in the footer, with detail.

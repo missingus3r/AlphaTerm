@@ -29,7 +29,7 @@ de menu, comandos novos em `src-tauri/src/suggest.rs` e um handler do PSReadLine
 - Limiares: pedir ao PowerShell após 150 ms sem teclas; rebaixar a aba para "só Ctrl+Espaço" se uma
   resposta demorar > 300 ms; primeira palavra com ≥ 2 letras (≥ 3 para pedir ao PowerShell);
   argumentos de caminho com ≥ 1 letra; 8 linhas visíveis; 500 entradas por pasta; cache de pasta 3 s.
-- Não fechar o AlphaTerm do Bruno. Testes de interface com `CARGO_TARGET_DIR=target\prueba` e
+- Não fechar o AlphaTerm do BS. Testes de interface com `CARGO_TARGET_DIR=target\prueba` e
   `ALPHATERM_DATA_DIR`/`WEBVIEW2_USER_DATA_FOLDER` próprios.
 
 ## Foco de revisão (o que mais pode morder)
@@ -58,7 +58,7 @@ de menu, comandos novos em `src-tauri/src/suggest.rs` e um handler do PSReadLine
 - [ ] Handler com `Set-PSReadLineKeyHandler -Chord 'F12,e'` (só se existir o PSReadLine e houver nonce),
   `GetBufferState` + `TabExpansion2`, `ConvertTo-Json -Compress -Depth 4`, `[Console]::Write` da OSC.
   `ready` é emitido a cada prompt (dentro de `prompt`) se o handler ficou registrado.
-- [ ] Rodá-lo: passa. **Se não passar pela ConPTY, parar e avisar o Bruno (plano B ou sem a abordagem 2).**
+- [ ] Rodá-lo: passa. **Se não passar pela ConPTY, parar e avisar o BS (plano B ou sem a abordagem 2).**
 - [ ] Commit.
 
 ### Task 2: mensagens do PowerShell no frontend
@@ -168,13 +168,13 @@ com `SuggestCtl = { onPromptEnd(): void; onCommandStart(): void; onParsed(): voi
 - [ ] Teste: normalize de um settings antigo sem `suggest` → valores padrão; valores inválidos → padrão.
 - [ ] Implementar, linhas em "Terminal e interfaz", passar. Commit.
 
-### Task 9: teste real, relatório e build para o Bruno
+### Task 9: teste real, relatório e build para o BS
 
 - [ ] `cargo test`, `npx vitest run`, `npx tsc --noEmit`.
 - [ ] Build `npx tauri build --no-bundle` com `CARGO_TARGET_DIR=target\prueba`; abri-lo com dados próprios e
   CDP; testar no cmd e no PowerShell: `cd ` com pastas, `ping `, ↑ intacto, `Get-Ch` com cmdlets, nada de
   menu dentro de um programa, histórico do cmd guardado. Capturas.
-- [ ] Atalho para que o Bruno teste essa build com uma cópia da sua configuração e histórico.
+- [ ] Atalho para que o BS teste essa build com uma cópia da sua configuração e histórico.
 - [ ] Entrada em `docs/es/Process_Report.md` (o não verificado, marcado). Commit.
-- [ ] Se o Bruno aprovar: merge em `main` e `build-release.bat --minor` (0.5.0). Se não: voltar a `main`
+- [ ] Se o BS aprovar: merge em `main` e `build-release.bat --minor` (0.5.0). Se não: voltar a `main`
   e apagar o branch (com a permissão dele).

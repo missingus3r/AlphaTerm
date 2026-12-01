@@ -5,7 +5,7 @@
 Date: 23/11/2026. Status: for approval.
 
 ## Why
-Bruno works with several terminals and agents at once in the same tab. Today, splitting and closing
+BS works with several terminals and agents at once in the same tab. Today, splitting and closing
 panes can only be done with shortcuts (Alt+Shift+=, Alt+Shift+-, Alt+Shift+D, Ctrl+Shift+W), there is no way
 to change the order of the panes and the line for resizing is barely visible. He wants to do it
 with the mouse: split and close buttons, and moving the panes "like snap" (changing the order or the
@@ -23,7 +23,7 @@ size).
   leave both sides equal.
 
 ## Out of scope (for now)
-- Ready-made layouts in the Windows 11 style (2 columns, 2×2, etc.): left as a possible extra. Bruno didn't
+- Ready-made layouts in the Windows 11 style (2 columns, 2×2, etc.): left as a possible extra. BS didn't
   ask for it in his answer; it gets added later if he wants it.
 - Moving panes to another tab or window, or dropping a tab inside another one.
 - Changes to the control API or the MCP (they keep `split` as today).
@@ -38,7 +38,7 @@ size).
 - Breaking the keyboard shortcuts that already exist.
 
 ## Approaches considered
-- **A) A fixed bar on top of each pane** (chosen by Bruno). You always see what each pane is and
+- **A) A fixed bar on top of each pane** (chosen by BS). You always see what each pane is and
   where to grab it; it takes one line of height from each terminal.
 - B) Floating buttons in the corner on mouse hover. They take no room, but they cover terminal
   text and are harder to discover.
@@ -68,5 +68,5 @@ size).
 - Visual details (icons, colors, the drawing of the drop zone) following the current style of
   `styles.css`.
 - Test in a separate AlphaTerm (`CARGO_TARGET_DIR=target\prueba` + its own `ALPHATERM_DATA_DIR` and
-  `WEBVIEW2_USER_DATA_FOLDER`) over CDP, without closing Bruno's. Tests: vitest, tsc, and that
+  `WEBVIEW2_USER_DATA_FOLDER`) over CDP, without closing BS's. Tests: vitest, tsc, and that
   moving a pane with a command running doesn't cut it off.

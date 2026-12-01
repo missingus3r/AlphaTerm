@@ -3,7 +3,7 @@
 Fecha: 23/11/2026. Estado: para aprobar.
 
 ## Por qué
-Bruno trabaja con varias terminales y agentes a la vez en una misma pestaña. Hoy dividir y cerrar
+BS trabaja con varias terminales y agentes a la vez en una misma pestaña. Hoy dividir y cerrar
 paneles solo se puede con atajos (Alt+Shift+=, Alt+Shift+-, Alt+Shift+D, Ctrl+Shift+W), no hay forma
 de cambiar el orden de los paneles y la línea para cambiar el tamaño casi no se ve. Quiere hacerlo
 con el mouse: botones de dividir y cerrar, y mover los paneles "como snap" (cambiar el orden o el
@@ -21,7 +21,7 @@ tamaño).
   dejar los dos lados iguales.
 
 ## Fuera de alcance (por ahora)
-- Diseños listos al estilo Windows 11 (2 columnas, 2×2, etc.): quedó como extra posible. Bruno no
+- Diseños listos al estilo Windows 11 (2 columnas, 2×2, etc.): quedó como extra posible. BS no
   lo pidió en la respuesta; se suma después si lo quiere.
 - Mover paneles a otra pestaña o a otra ventana, o soltar una pestaña adentro de otra.
 - Cambios a la API de control o al MCP (siguen con `split` como hoy).
@@ -36,7 +36,7 @@ tamaño).
 - Romper los atajos de teclado que ya existen.
 
 ## Enfoques considerados
-- **A) Barrita fija arriba de cada panel** (elegido por Bruno). Se ve siempre qué es cada panel y
+- **A) Barrita fija arriba de cada panel** (elegido por BS). Se ve siempre qué es cada panel y
   dónde agarrarlo; le saca una línea de alto a cada terminal.
 - B) Botones flotantes en la esquina al pasar el mouse. No ocupan lugar, pero tapan texto de la
   terminal y cuestan más de descubrir.
@@ -66,5 +66,5 @@ tamaño).
 - Detalles visuales (íconos, colores, el dibujo de la zona de soltar) siguiendo el estilo actual de
   `styles.css`.
 - Probar en una AlphaTerm aparte (`CARGO_TARGET_DIR=target\prueba` + `ALPHATERM_DATA_DIR` y
-  `WEBVIEW2_USER_DATA_FOLDER` propios) por CDP, sin cerrar la de Bruno. Tests: vitest, tsc, y que
+  `WEBVIEW2_USER_DATA_FOLDER` propios) por CDP, sin cerrar la de BS. Tests: vitest, tsc, y que
   mover un panel con un comando corriendo no lo corte.
